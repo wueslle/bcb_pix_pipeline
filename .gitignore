@@ -1,0 +1,11 @@
+data/
+*.parquet
+*.csv
+*.json
+
+__pycache__/
+*.pyc
+.venv/
+.env
+
+*.json
