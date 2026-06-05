@@ -12,5 +12,14 @@ steps:
       'us-east1-docker.pkg.dev/$PROJECT_ID/bcb-pix-pipeline/bcb-pix-service:latest'
     ]
 
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args: [
+      'run', 'deploy', 'bcb-pix-service',
+      '--image', 'us-east1-docker.pkg.dev/$PROJECT_ID/bcb-pix-pipeline/bcb-pix-service:latest',
+      '--region', 'us-east1',
+      '--platform', 'managed'
+    ]
+
 options:
   logging: CLOUD_LOGGING_ONLY
