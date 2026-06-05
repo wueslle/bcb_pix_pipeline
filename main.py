@@ -55,7 +55,7 @@ def extract_pix(execution_date_str):
 
 @app.post("/trigger-pipeline")
 @app.post("/trigger-pipeline")
-def trigger_pipeline(payload: dict, background_tasks: BackgroundTasks):
+def trigger_pipeline(payload: dict = Body(default ={}), background_tasks: BackgroundTasks):
     if "execution_date" in payload and payload["execution_date"] != "":
         execution_date_str = payload["execution_date"]
         print(f"Data recebida via payload: {execution_date_str}")
